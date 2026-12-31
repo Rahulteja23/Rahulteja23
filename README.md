@@ -2,31 +2,38 @@
 
 I’m a B.Tech student in Computer Science and Engineering (AI) at Amrita Vishwa Vidyapeetham, Amaravati. I’m looking for **AI/ML engineering internships in India**.
 
-I build Python applications and test how models behave on unfamiliar data. The project links below open the versions currently under review.
+I build Python applications and test how they behave when the data changes. Two questions guide my work. Does the model beat a simple baseline? When should it decline to answer?
 
-## [Headline Lab](https://github.com/Rahulteja23/Fake-News-Detection/tree/ac7901277c83f9bfdd574e637df8736a12435e12)
+**[Try Headline Lab](https://headline-lab-rahulteja23.vercel.app/)** · [See Memora in action](https://github.com/Rahulteja23/Memora#memora) · [Watch the robot simulation](https://github.com/Rahulteja23/AI-Robot-Sensor-Webots/blob/main/results/sample_offline_run/mission_animation.gif)
 
-**[Download the offline demo](https://github.com/Rahulteja23/Fake-News-Detection/raw/ac7901277c83f9bfdd574e637df8736a12435e12/results/HeadlineLab.zip)** · Unzip it and open `HeadlineLab.html` in a browser. Change a headline to see which words drive the prediction. The model predicts dataset labels and cannot verify facts.
+## [Headline Lab](https://github.com/Rahulteja23/Fake-News-Detection)
 
-On 21,266 headlines, each test fold held out entire source domains. TF-IDF with logistic regression scored **0.750 macro-F1** against **0.682** for a PyTorch CNN. The CNN caught 104 more FAKE-labelled headlines but falsely flagged 1,725 more REAL-labelled ones. That trade-off is why the demo uses the linear model.
+I compared four classifiers on **21,266 headlines** using five folds that held out entire source domains. Logistic regression with TF-IDF scored **0.750 macro-F1**, ahead of a PyTorch CNN at **0.682**. The CNN caught 104 more FAKE-labelled titles but falsely flagged 1,725 more REAL-labelled ones. That trade-off led me to use the linear model in the live demo.
 
-[Benchmark](https://github.com/Rahulteja23/Fake-News-Detection/blob/ac7901277c83f9bfdd574e637df8736a12435e12/results/benchmark.json) · [PyTorch model](https://github.com/Rahulteja23/Fake-News-Detection/blob/ac7901277c83f9bfdd574e637df8736a12435e12/src/cnn.py) · [FastAPI service](https://github.com/Rahulteja23/Fake-News-Detection/blob/ac7901277c83f9bfdd574e637df8736a12435e12/src/api.py) · [Automated checks](https://github.com/Rahulteja23/Fake-News-Detection/actions/runs/52892565203)
+Change a headline to see which words drive its score. The model predicts dataset labels and cannot verify facts. Daily checks exercise the public API. Changes to training code or data trigger retraining and MLflow records the candidate for review.
 
-<details>
-<summary>Preview the headline explorer</summary>
+[Benchmark](https://github.com/Rahulteja23/Fake-News-Detection/blob/main/results/benchmark.json) · [Model versioning](https://github.com/Rahulteja23/Fake-News-Detection/blob/main/ops/README.md) · [Service checks](https://github.com/Rahulteja23/Fake-News-Detection/actions/workflows/monitor.yml) · [Offline demo](https://github.com/Rahulteja23/Fake-News-Detection/raw/main/results/HeadlineLab.zip)
 
-![A sample headline with five words ranked by their contribution to the prediction](https://raw.githubusercontent.com/Rahulteja23/Fake-News-Detection/ac7901277c83f9bfdd574e637df8736a12435e12/results/demo.png)
+## [Memora](https://github.com/Rahulteja23/Memora)
 
-</details>
+What happens when a teammate proposes a new deadline and nobody agrees? Memora uses MiniLM vector search, a timeline of confirmed changes and local FLAN-T5 generation. Each answer cites the message that supports it.
 
-## [Hospital delivery robot](https://github.com/Rahulteja23/AI-Robot-Sensor-Webots/tree/ea6c89e6ada54e377c928d6cd1cc0cffa4793eb0)
+On 28 held-out questions about **synthetic messages**, Memora returned the correct fact and source for **19 of 20** answerable questions and declined **6 of 8** unsupported ones. One mistake was citing the video deadline when asked about a report that had yet to be announced.
 
-The first simulation split had no STOP examples. Holding out four complete missions gave 4,082 test actions, including 90 stops. A Random Forest matched **37 of 90** stops and produced 10 false stops. An SVM matched **47 of 90** and produced 133 false stops.
+[Retrieval code](https://github.com/Rahulteja23/Memora/blob/main/memory.py) · [All 28 results](https://github.com/Rahulteja23/Memora/blob/main/results/holdout-rag.json) · [Tests](https://github.com/Rahulteja23/Memora/tree/main/tests)
 
-[Watch the simulation](https://github.com/Rahulteja23/AI-Robot-Sensor-Webots/blob/ea6c89e6ada54e377c928d6cd1cc0cffa4793eb0/results/sample_offline_run/mission_animation.gif) · [Mission results](https://github.com/Rahulteja23/AI-Robot-Sensor-Webots/blob/ea6c89e6ada54e377c928d6cd1cc0cffa4793eb0/results/mission_holdout.json) · [Navigation tests](https://github.com/Rahulteja23/AI-Robot-Sensor-Webots/actions/runs/52891550765)
+## [Hospital delivery robot](https://github.com/Rahulteja23/AI-Robot-Sensor-Webots)
 
-## [CampusFlow AI](https://github.com/Rahulteja23/Campusflow-AI/tree/e2aadd6fc1f2a5a7453d0229d43b2f8b542b8812)
+The first simulation split had no STOP examples. Holding out four complete missions gave 4,082 test actions, including 90 stops. A random forest detected **37 of 90** with 10 false stops. An SVM detected **47 of 90** with 133 false stops. Both missed too many stops for use outside simulation.
 
-I led a four-person team building a student service portal with FastAPI, React and SQLite. The backend checks model replies, falls back to local rules when needed and routes requests to a matching department. Integration tests follow a fee refund from submission to officer assignment using synthetic data.
+[Mission results](https://github.com/Rahulteja23/AI-Robot-Sensor-Webots/blob/main/results/mission_holdout.json) · [Evaluation code](https://github.com/Rahulteja23/AI-Robot-Sensor-Webots/blob/main/experiments/mission_holdout.py)
 
-[Classifier](https://github.com/Rahulteja23/Campusflow-AI/blob/e2aadd6fc1f2a5a7453d0229d43b2f8b542b8812/backend/app/services/ai/classifier.py) · [Workflow tests](https://github.com/Rahulteja23/Campusflow-AI/blob/e2aadd6fc1f2a5a7453d0229d43b2f8b542b8812/backend/tests/test_routing_workflow.py) · [Automated checks](https://github.com/Rahulteja23/Campusflow-AI/actions/runs/52892194863)
+## [CampusFlow AI](https://github.com/Rahulteja23/Campusflow-AI)
+
+I led a four-person team building a student service portal with FastAPI, React and SQLite. The backend validates model replies and falls back to local rules when needed. The integration tests follow a synthetic fee refund request from submission to officer assignment.
+
+[Classifier](https://github.com/Rahulteja23/Campusflow-AI/blob/main/backend/app/services/ai/classifier.py) · [Routing tests](https://github.com/Rahulteja23/Campusflow-AI/blob/main/backend/tests/test_routing_workflow.py)
+
+## Open source
+
+I submitted [Rank-BM25 pull request #77](https://github.com/dorianbrown/rank_bm25/pull/77) to support documents supplied as one-shot token iterators. The regression tests compare index statistics and ranking scores across three BM25 variants. The pull request documents the AI assistance used for the patch and tests.
